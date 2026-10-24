@@ -1,0 +1,458 @@
+import numpy as np
+from gurobipy import * #nlfunc,GRB
+import random
+import matplotlib.pyplot as plt
+from matplotlib import cm
+import hypernetx as hnx
+import networkx as nx
+from itertools import combinations
+import itertools
+import scipy.sparse as sp
+from scipy.sparse import csr_matrix, diags, identity
+from k_means_constrained import KMeansConstrained
+import time
+from igraph  import Graph
+from scipy.sparse.linalg import LinearOperator, eigsh
+from operator import itemgetter
+import math
+
+def leer_instancia(nombre_archivo, delimitador=" "):
+    """
+    Lee las dimensiones de la instancia, vector de pesos de los nodos, un vector de costos de hiperaristas y 
+    la matriz de incidencia.
+    
+    Entrada:
+        nombre_archivo (str): El nombre del archivo
+        delimitador (str): El separador entre elementos (por defecto, espacio).
+
+    Salida:
+        tuple: Una tupla con las dimensiones, el vector de pesos, el vector de costos, y la matriz.
+    """
+    try:
+        with open(nombre_archivo, "r") as archivo:
+            # Leer las dimensiones de la matriz
+            dimensiones = archivo.readline().strip().split(delimitador)
+            filas, columnas, d, k = map(int, dimensiones)
+            
+            # Leer el vector de pesos
+            pesos = {i: val for i, val in enumerate(list(map(float, archivo.readline().strip().split(delimitador))))}
+            
+            # Leer el vector de costos
+            costos = {i: val for i,val in enumerate(list(map(float, archivo.readline().strip().split(delimitador))))}
+
+            # Leer la matriz
+            matriz = [list(map(float, archivo.readline().strip().split(delimitador))) for _ in range(columnas)]
+
+            return filas, columnas, d, k, pesos, costos, matriz
+    except FileNotFoundError:
+        print(f"Error: El archivo '{nombre_archivo}' no existe.")
+    except ValueError as e:
+        print(f"Error al procesar los datos: {e}")
+    except Exception as e:
+        print(f"Error inesperado: {e}")
+    return None
+
+def matriz_NIPS(A,W_he,k):
+    """
+    Calcula la matriz Laplaciana L = (1/2)(I - Dv^{-1/2} * A * Dv^{-1/2})
+
+    Parámetros:
+        A  : np.ndarray, matriz de incidencia (n x m)
+        Dv : np.ndarray, vector de grados de los vértices (n, )
+
+    Retorna:
+        L : np.ndarray, matriz Laplaciana normalizada (n x n)
+    """
+    
+    # Convertir a arrays de NumPy
+    A_ma = csr_matrix(A)                   # Matriz de n*m
+    #W_E = [j for i,j in W_he.items()]   # Matriz de m*m
+    W_E = np.array([j for i, j in W_he.items()])
+    # H * W * H^T
+    #product = A.T @ np.diag(W) @ A    # Matriz n*n
+
+    D_v = A_ma.T @ W_E
+
+    # Inversas seguras
+    #Dv_inv_sqrt = diags(1.0 / np.sqrt(D_v))
+    Dv_inv_sqrt = diags([1.0 / np.sqrt(v1) if v1>0  else 0 for v1 in D_v])
+    
+    # A = H * W * H^T - Dv
+    #H = product - Dv
+
+    n = A_ma.shape[1]
+
+    # De = diag(suma por filas de H) (tamaño de cada hiperarista)
+    #De = np.diag(np.sum(A_ma, axis=1))
+    De = np.array(A_ma.sum(axis=1)).flatten()  # vector (m,)
+
+    
+    #Dv_inv_sqrt = np.diag([1/np.sqrt(x) if x > 0 else 0 for x in np.diag(Dv)])
+    De_inv = np.diag([1/x if x > 0 else 0 for x in De])
+    
+    # Paso 4: Laplaciano Normalizado
+    # L = I - Dv^{-1/2} H^T W De^{-1} H Dv^{-1/2}
+    I = identity(n)
+    W_diag = diags(W_E)
+    L = I - Dv_inv_sqrt @ A_ma.T @ W_diag @ De_inv @ A_ma @ Dv_inv_sqrt
+    Prod = A_ma.T @ W_diag @ De_inv @ A_ma
+
+    # Paso 5: Eigenvectores (puede devolver valores complejos)
+    λₖ, eₖ = eigsh(L,k, which='SM')
+    
+    return eₖ[:,1:], L, D_v, Prod
+
+def Calculo_Omega(Prod,nodos,Dv_1):
+    sol = [1 if v in nodos else 0 for v in range(len(Dv_1))]
+    M_Dv = np.diag(Dv_1)
+    return (sol@(M_Dv-Prod)@sol)/(sol@M_Dv@sol)
+
+def hiper_aristas_en_corte(hiperaristas, componentes):
+    """
+    Retorna el conjunto de hiperaristas que están en el corte.
+    
+    Args:
+        E: lista de conjuntos, cada conjunto es una hiperarista (conjunto de nodos).
+        componentes: lista de conjuntos, cada conjunto es un grupo de nodos en la misma componente.
+
+    Returns:
+        corte: lista de índices de hiperaristas que cruzan componentes.
+    """
+    # Mapeo de nodo a su componente
+    nodo_a_comp = {}
+    for idx, comp in enumerate(componentes):
+        for nodo in comp:
+            nodo_a_comp[nodo] = idx
+
+    corte = []
+    for i, e in hiperaristas.items():
+        componentes_en_e = {nodo_a_comp[nodo] for nodo in e if nodo in nodo_a_comp}
+        if len(componentes_en_e) > 1:
+            corte.append(i)
+    
+    return corte
+
+def Modelo_NL2(Prod,Dv,A,k,Ub,Lb,M,Cota_I):
+    '''
+    Input:
+    L: matriz Laplaciana del hipergrafo
+    Dv: matriz diagonal de los grados de los vértices
+    k: número de particionamiento
+    Lb, Ub: Cotas de cada componente
+    '''
+    #Listas de conjuntos para las variables
+    N = range(len(Dv))
+    K = range(k)
+
+    #Creación del modelo
+    modelo=Model("hipergrafo-particion")
+    modelo.Params.timeLimit = 60*60
+    #modelo.Params. MIPGap = 0.20
+    #modelo.Params.cuts = 0
+    #modelo.Params.NodefileStart=0.5
+    #modelo.Params.NoRelHeurTime  = 30*60
+    modelo.Params.NonConvex = 2
+    modelo.setParam("OutputFlag", 0)
+
+    #creación de variables
+    x = modelo.addVars(N,K,vtype='B',lb = 0, name='x')
+    y = modelo.addVars(M,K,vtype='B',lb = 0, name='y')
+
+    # Variables continuas auxiliares
+    z = modelo.addVars(K, vtype='C',lb = 0, name="z")
+    u = modelo.addVars(N, N,K, vtype='C',lb = 0, name="u")
+    
+    w = modelo.addVars(N, N, K, vtype='B',lb = 0, name="w")
+
+    #z = modelo.addVar(vtype='C', name="z")
+
+    modelo.update()    
+
+    # Restricción: cada nodo pertenece a exactamente una componente
+    modelo.addConstrs(quicksum(x[i,c] for c in K) == 1 for i in N) #(2.2)
+
+    # Restricciones de tamaño de cada componente
+    modelo.addConstrs(quicksum(x[i,c] for i in N) >= Lb for c in K) #(2.3)
+    modelo.addConstrs(quicksum(x[i,c] for i in N) <= Ub for c in K) #(2.3)
+    
+    # Restricciones de covertura
+    modelo.addConstrs(x[i,k] <= quicksum(A[j][i]*y[j,k] for j in M) for k in K for i in N) #(2.4)
+    modelo.addConstrs(quicksum(y[j,k] for k in K) <= 1 for j in M) #(2.5)
+    modelo.addConstrs(quicksum(A[j][i]*x[i,k] for i in N) >= sum(A[j])*y[j,k] for j in M for k in K) #(2.6)
+
+    for c in K:
+        # Producto punto p^c · q^c = 1 (producto no lineal)
+        expr = quicksum(Dv_1[i]*x[i,c] for i in N)
+        modelo.addQConstr(z[c]*expr == 1.0, name=f"norm_{c}")
+        
+
+
+    for i in N:
+        for j in N:
+            for c in K:
+                modelo.addConstr(w[i, j, c] <= x[i, c])
+                modelo.addConstr(w[i, j, c] <= x[j, c])
+                modelo.addConstr(w[i, j, c] >= x[i, c] + x[j, c] - 1)
+                modelo.addConstr(z[c] * w[i, j, c]==u[i, j, c])
+
+    # Función objetivo cuadrática
+    Aux = np.diag(Dv_1)-Prod
+    expr = QuadExpr()
+    for i in N:
+        for j in N:
+            for c in K:
+                expr += Aux[i,j]*u[i, j, c]
+                
+    #Cota a la F.O.
+    modelo.addConstr(quicksum(Aux[i,j]*u[i, j, c] for i in N for j in N for c in K)>=Cota_I)
+
+    modelo.setObjective(expr, GRB.MINIMIZE)
+
+    modelo.update()
+    modelo.optimize()
+    
+    #modelo.write('modeloNL2.lp')
+    
+    #Recuperación de variables
+    Nodos_S = []
+    if modelo.SolCount == 0:
+        time_r = modelo.Runtime
+        nods = None
+        g = None
+        return Nodos_S,time_r,nods,g, 0
+    else:
+        time_r = modelo.Runtime
+        nods = modelo.NodeCount
+        g = 100*modelo.MIPGap
+        for k in K:
+            X = []
+            for i in N:
+                if x[i,k].x != 0:
+                    X.append(i)
+            Nodos_S.append(X)
+        return Nodos_S,time_r,nods,g, modelo.ObjVal
+    
+def Master_model(F,V,k,Peso):
+    '''
+    Modelo Master para determinar las componentes que pertenecen a la solución tal que 
+    se minimice el costo de las hiperaristas utilizadas
+    Input:
+    V: conjunto de nodos
+    k: número de particiones deseadas
+    F: conjunto de componentes
+    Output:
+    modelo
+    
+    '''
+    comp = range(len(F))
+    mo = Model()
+    
+    x = mo.addVars(comp,vtype=GRB.BINARY, name='x')
+    
+    #Función objetivo
+    obj = quicksum(Peso[j]*x[j] for j in comp)
+    mo.setObjective(obj, GRB.MINIMIZE)
+    
+    #Restricción sobre los nodos, uno en cada componente
+    mo.addConstrs((quicksum(x[j] for j,nodos in enumerate(F) if i in nodos) == 1 for i in V),name = 'R1')
+    
+    #Restricción sobre el número de componentes
+    mo.addConstr(x.sum() == k,name = 'R2')
+    
+    mo.update()
+    mo.optimize()
+    
+    mo.write('modelomaster.lp')
+    return mo,x
+
+def indices_mayores(lista, n=5):
+    indices_ordenados = [i for i, _ in sorted(enumerate(lista), key=itemgetter(1))]
+    return indices_ordenados[:n]
+    
+def Modelo_Fact(Prod,Dv,A,k,Ub,Lb,M,Cota_I):
+    '''
+    Input:
+    L: matriz Laplaciana del hipergrafo
+    Dv: matriz diagonal de los grados de los vértices
+    k: número de particionamiento
+    Lb, Ub: Cotas de cada componente
+    '''
+    #Listas de conjuntos para las variables
+    N = range(len(Dv))
+    K = range(k)
+
+    #Creación del modelo
+    modelo=Model("hipergrafo-particion-factible")
+    modelo.Params.timeLimit = 20
+    modelo.setParam("OutputFlag", 0)
+
+    #creación de variables
+    x = modelo.addVars(N,K,vtype='B',lb = 0, name='x')
+    y = modelo.addVars(M,K,vtype='B',lb = 0, name='y')
+
+    #z = modelo.addVar(vtype='C', name="z")
+
+    modelo.update()    
+
+    # Restricción: cada nodo pertenece a exactamente una componente
+    modelo.addConstrs(quicksum(x[i,c] for c in K) == 1 for i in N) #(2.2)
+
+    # Restricciones de tamaño de cada componente
+    modelo.addConstrs(quicksum(x[i,c] for i in N) >= Lb for c in K) #(2.3.1)
+    modelo.addConstrs(quicksum(x[i,c] for i in N) <= Ub for c in K) #(2.3.2)
+    
+    # restricciones de covertura
+    modelo.addConstrs(x[i,k] <= quicksum(A[j][i]*y[j,k] for j in M) for k in K for i in N) #(2.4)
+    modelo.addConstrs(quicksum(y[j,k] for k in K) <= 1 for j in M) #(2.5)
+    modelo.addConstrs(quicksum(A[j][i]*x[i,k] for i in N) >= sum(A[j])*y[j,k] for j in M for k in K) #(2.6)
+
+    modelo.update()
+    modelo.optimize()
+    
+    # Recuperación de variables
+    Nodos_S = []
+    if modelo.SolCount == 0:
+        time_r = modelo.Runtime
+        nods = None
+        g = None
+        return Nodos_S,time_r,nods,g, 0
+    else:
+        time_r = modelo.Runtime
+        nods = modelo.NodeCount
+        g = 100*modelo.MIPGap
+        for k in K:
+            X = []
+            for i in N:
+                if x[i,k].x != 0:
+                    X.append(i)
+            Nodos_S.append(X)
+        return Nodos_S,time_r,nods,g, modelo.ObjVal
+    
+def pricing_heu(Lb,Ub,pi,rho,V,E,hiperaristas,k,alpha,Prod,flag):
+    '''
+    Input:
+
+    Output:
+
+    '''
+    nv = len(V)
+    cr = [Calculo_Omega(Prod,nodos,Dv_1)-sum([pi[i] for i in nodos]) for e,nodos in hiperaristas.items()]
+    #cr = [(W_he[e]-sum(pi[i] for i in nodos)-rho)/sum(W) for e,nodos in hiperaristas.items()]
+    ek = sorted(range(len(cr)), key=lambda i: cr[i])  #nuevo orden de indices
+    contar = [len(hiperaristas[j]) for j in ek]
+    m = len(hiperaristas)
+    Sol_g = []  # Para ver cada iteración
+    F_aux = []
+    cr_aux = []
+    peso_aux = []
+    pares = {(ek[kj], ek[ki]): hiperaristas[ek[kj]]|hiperaristas[ek[ki]] for kj in range(m) for ki in range(kj+1,m) if len(hiperaristas[ek[kj]]|hiperaristas[ek[ki]]) <= Ub}
+    '''
+    pares = {}
+    for kj in range(m):
+        for ki in range(kj+1,m):
+            conj = hiperaristas[ek[kj]]|hiperaristas[ek[ki]]
+            if len(conj) <= Ub and (Calculo_Omega(Prod,conj,Dv_1) - sum(pi[v] for v in conj) - rho) < 0.01:
+                pares[(ek[kj], ek[ki])] = conj
+    '''
+    #pares_aleatorios = random.sample(list(pares), min(500,len(pares)))
+    num_int = min(300,len(pares))
+    for edg in list(pares)[:num_int]:
+        #print(edg)
+        f = pares[edg]
+        peso_act = Calculo_Omega(Prod,f,Dv_1)
+        costo = peso_act - sum([pi[v] for v in f]) - rho
+        cr_min = peso_act
+        f_min  = set()
+        #i = 2 if edg[1] !=2 else 3
+        for i in range(edg[1]+1,m):
+            hiper = ek[i]
+            union_nod = f|hiperaristas[hiper]
+            cr_act = Calculo_Omega(Prod,union_nod,Dv_1)
+            if cr_act - sum(pi[v] for v in union_nod) - rho <= 1 and len(union_nod) <= Ub:
+                f = union_nod
+                peso_act = cr_act 
+                actual = sum(pi[v] for v in f)
+                Sol_g.append(peso_act - actual - rho)
+                if len(f) >= Lb:
+                    if peso_act - actual - rho < cr_min:
+                        f_min = f #sorted(list(f))
+                        cr_min = peso_act - actual - rho
+                        peso_min = peso_act
+            if min(contar[i:]) == Ub - len(f):
+                break
+        if all(f_min != conj for conj in F_aux) and len(f_min) > 0:
+            #print("nueva columna")
+            F_aux.append(f_min)
+            cr_aux.append(cr_min)
+            peso_aux.append(peso_min)
+        if len(F_aux) == alpha:
+            break
+    #return list(f_min), g_min ,peso_min , cr_min, Sol_g
+    alpha = min(alpha,len(F_aux))
+    indices = indices_mayores(cr_aux, alpha)
+    F_aux = [F_aux[f] for f in indices]
+    cr_aux = [cr_aux[f] for f in indices]
+    Peso_aux = [peso_aux[f] for f in indices]
+    #print('numero de sol encontradas:',len(F_aux),alpha,indices)
+    
+    return F_aux, Peso_aux , cr_aux
+
+def Seed_location(k,V,eₖ,semilla):
+    random.seed(semilla)
+    S = []
+    primer_nodo = random.choices(V, k=1,)[0]
+    S.append(primer_nodo)
+    # Selección de los siguientes k-1 nodos basados en la distancia máxima a los seleccionados
+    for c in range(1,k):
+        farthest_node = max((i for i in V if i not in S), key=lambda i: sum(np.linalg.norm(eₖ[i] - eₖ[s]) for s in S))
+        S.append(farthest_node)
+    return(S)
+
+def particion_con_cubrimiento(hiperaristas,Vp,eₖ,Lb,Ub,k,max_intentos):
+    soluciones = []
+    for intento in range(max_intentos):
+        particion = Best_fit_base(Vp,eₖ,Lb,Ub,k,intento*2)
+        if all(puede_cubrir(hiperaristas,comp) for comp in particion):
+            #soluciones.append(particion)
+            return particion
+    print("No se encontró una partición válida.")
+    #return soluciones 
+    return []
+
+def puede_cubrir(H_sel,hiperaristas, S):
+    S = set(S)
+    union_nodos = set()
+    for j in H_sel:
+        # determinar si es subconjunto
+        if hiperaristas[j] <= S:
+            union_nodos |= hiperaristas[j]
+            if union_nodos == S:
+                return union_nodos == S
+    return union_nodos == S
+
+def solucion_inicial(V,m,hiperaristas,k,LB,UB,Dict_nodos):
+    #contar = [len(edge) for j,edge in hiperaristas.items()]
+    V_c = {v for v in V}
+    Componente = [set() for i in range(k)]
+    H_sel = [e for e in range(m)]
+    for i in range(k-1): 
+        random.shuffle(H_sel)
+        for j in H_sel:
+            Aux = Componente[i] | hiperaristas[j]
+            if len(Aux) <= UB and puede_cubrir(H_sel,hiperaristas, V_c-hiperaristas[j]):
+                Componente[i] = Aux
+                V_c = V_c - hiperaristas[j]
+                if len(Aux) >= LB:
+                    edge_use = set(sum((Dict_nodos[v] for v in Componente[i]),[]))
+                    H_sel = list(set(H_sel) - edge_use)
+                    break
+    if len(V_c) >= LB and len(V_c) <= UB:
+        Componente[k-1] = V_c
+    if len(Componente) == k:
+        return Componente
+    else:
+        print("Error en la solución inicial",len(Componentes))
+
+    
+
+    
