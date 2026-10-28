@@ -1,0 +1,57 @@
+
+Gurobi 12.0.2 (mac64[arm]) logging started Tue Jul 22 00:07:16 2025
+
+Set parameter LogFile to value "sol_NL145_500_2_5.txt.log"
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (mac64[arm] - Darwin 24.5.0 24F74)
+
+CPU model: Apple M3
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  3600
+NoRelHeurTime  1800
+NonConvex  2
+
+Optimize a model with 3510 rows, 3186 columns and 16580 nonzeros
+Model fingerprint: 0xc094fad1
+Model has 2185 quadratic objective terms
+Model has 230 quadratic constraints
+Model has 1 general nonlinear constraint (10125 nonlinear terms)
+Variable types: 461 continuous, 2725 integer (2725 binary)
+Coefficient statistics:
+  Matrix range     [2e-03, 2e+01]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e+00, 1e+00]
+  Objective range  [0e+00, 0e+00]
+  QObjective range [3e-02, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+01]
+  QRHS range       [1e+00, 1e+00]
+Presolve removed 225 rows and 226 columns
+Presolve time: 0.02s
+Presolved: 8351 rows, 5371 columns, 28895 nonzeros
+Presolved model has 2185 quadratic objective terms
+Presolved model has 2190 bilinear constraint(s)
+
+Solving non-convex MIQCP
+
+Variable types: 2646 continuous, 2725 integer (2725 binary)
+Starting NoRel heuristic
+Found phase-1 solution: relaxation 86.3071
+Found phase-1 solution: relaxation 73.7262
+Found phase-1 solution: relaxation 72.8859
+Found phase-1 solution: relaxation 68.6973
+Found phase-1 solution: relaxation 0
+Found heuristic solution: objective 80.4990885
+Transition to phase 2
+Found heuristic solution: objective 79.4418676
+Found heuristic solution: objective 73.6019959
+Found heuristic solution: objective 72.3219913
+Found heuristic solution: objective 70.7564971
+Found heuristic solution: objective 67.7449914
+Found heuristic solution: objective 65.7594437
+Found heuristic solution: objective 63.3463269
+Found heuristic solution: objective 62.0549351
+Found heuristic solution: objective 61.9889541
+Found heuristic solution: objective 61.0798144
+Found heuristic solution: objective 60.5646107

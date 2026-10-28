@@ -451,17 +451,6 @@ def Seed_location(k,V,eₖ,semilla):
         S.append(farthest_node)
     return(S)
 
-def particion_con_cubrimiento(hiperaristas,Vp,eₖ,Lb,Ub,k,max_intentos):
-    soluciones = []
-    for intento in range(max_intentos):
-        particion = Best_fit_base(Vp,eₖ,Lb,Ub,k,intento*2)
-        if all(puede_cubrir(hiperaristas,comp) for comp in particion):
-            #soluciones.append(particion)
-            return particion
-    print("No se encontró una partición válida.")
-    #return soluciones 
-    return []
-
 def puede_cubrir(H_sel,hiperaristas, S):
     S = set(S)
     union_nodos = set()
@@ -494,9 +483,9 @@ def solucion_inicial(V,m,hiperaristas,k,LB,UB,Dict_nodos):
     if len(Componente) == k:
         return Componente
     else:
-        print("Error en la solución inicial",len(Componentes))
+        print("Error en la solución inicial",len(Componente))
 
-def pricing_heu_denso(Lb,Ub,pi,rho,V,E,hiperaristas,k,alpha,Prod,flag):
+def pricing_heu_denso(Lb,Ub,pi,rho,V,E,Dv_1,hiperaristas,k,alpha,Prod,flag):
     '''
     Eliminar SC
     Input:
@@ -511,7 +500,6 @@ def pricing_heu_denso(Lb,Ub,pi,rho,V,E,hiperaristas,k,alpha,Prod,flag):
     #cr = [(W_he[e]-sum(pi[i] for i in nodos)-rho)/sum(W) for e,nodos in hiperaristas.items()]
     ek = sorted(range(len(cr)), key=lambda i: cr[i])
     contar = [len(hiperaristas[j]) for j in ek]
-    sorted_v = [n for _, n in sorted(zip(pi, V))]
     m = len(hiperaristas)
     Sol_g = []  # Para ver cada iteración
     F_aux = []

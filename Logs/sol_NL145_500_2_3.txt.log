@@ -1,0 +1,101 @@
+
+Gurobi 12.0.2 (mac64[arm]) logging started Tue Jul 22 00:06:45 2025
+
+Set parameter LogFile to value "sol_NL145_500_2_3.txt.log"
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (mac64[arm] - Darwin 24.5.0 24F74)
+
+CPU model: Apple M3
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  3600
+NoRelHeurTime  1800
+NonConvex  2
+
+Optimize a model with 2324 rows, 1912 columns and 9948 nonzeros
+Model fingerprint: 0x0e74da48
+Model has 1320 quadratic objective terms
+Model has 138 quadratic constraints
+Model has 1 general nonlinear constraint (6075 nonlinear terms)
+Variable types: 277 continuous, 1635 integer (1635 binary)
+Coefficient statistics:
+  Matrix range     [2e-03, 2e+01]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e+00, 1e+00]
+  Objective range  [0e+00, 0e+00]
+  QObjective range [3e-02, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 4e+01]
+  QRHS range       [1e+00, 1e+00]
+Presolve removed 135 rows and 136 columns
+Presolve time: 0.02s
+Presolved: 5247 rows, 3232 columns, 17382 nonzeros
+Presolved model has 1320 quadratic objective terms
+Presolved model has 1323 bilinear constraint(s)
+
+Solving non-convex MIQCP
+
+Variable types: 1597 continuous, 1635 integer (1635 binary)
+Starting NoRel heuristic
+Found phase-1 solution: relaxation 80.5132
+Found phase-1 solution: relaxation 69.4723
+Found phase-1 solution: relaxation 68.8626
+Found phase-1 solution: relaxation 68.6428
+Found phase-1 solution: relaxation 0
+Found heuristic solution: objective 33.1651147
+Transition to phase 2
+Found heuristic solution: objective 30.1161388
+Found heuristic solution: objective 26.0600525
+Found heuristic solution: objective 21.3172372
+Found heuristic solution: objective 20.7416157
+Found heuristic solution: objective 20.5908603
+Found heuristic solution: objective 20.5503115
+Found heuristic solution: objective 19.6366725
+Found heuristic solution: objective 19.4821907
+Found heuristic solution: objective 19.4544229
+Found heuristic solution: objective 19.3806730
+Found heuristic solution: objective 19.2972250
+Found heuristic solution: objective 19.1442219
+Found heuristic solution: objective 18.7685711
+Found heuristic solution: objective 18.5519248
+Found heuristic solution: objective 18.2947592
+Found heuristic solution: objective 18.1758856
+Found heuristic solution: objective 18.1656223
+Found heuristic solution: objective 18.1337852
+Found heuristic solution: objective 18.1134770
+Found heuristic solution: objective 17.7969737
+Found heuristic solution: objective 17.7549789
+Found heuristic solution: objective 17.6591203
+Found heuristic solution: objective 17.6158575
+Found heuristic solution: objective 17.5531825
+Found heuristic solution: objective 17.3111606
+Found heuristic solution: objective 17.1668163
+Found heuristic solution: objective 17.0585542
+Found heuristic solution: objective 16.9203125
+Found heuristic solution: objective 16.6148461
+Found heuristic solution: objective 16.3948387
+Elapsed time for NoRel heuristic: 5s (best bound -1507.78)
+Found heuristic solution: objective 16.3761955
+Found heuristic solution: objective 16.2331562
+Found heuristic solution: objective 16.0852146
+Found heuristic solution: objective 15.9672667
+Found heuristic solution: objective 15.8787090
+Found heuristic solution: objective 15.8434815
+Elapsed time for NoRel heuristic: 11s (best bound -1507.78)
+Found heuristic solution: objective 15.6956460
+Found heuristic solution: objective 15.6282222
+Found heuristic solution: objective 15.5875804
+Found heuristic solution: objective 15.4724075
+Elapsed time for NoRel heuristic: 17s (best bound -1507.78)
+Elapsed time for NoRel heuristic: 23s (best bound -1507.78)
+Elapsed time for NoRel heuristic: 30s (best bound -1507.78)
+NoRel heuristic complete
+
+Explored 0 nodes (0 simplex iterations) in 30.40 seconds (23.07 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 10: 15.4724 15.5876 15.6282 ... 16.3762
+
+Solve interrupted
+Best objective 1.547240753703e+01, best bound -1.507780431989e+03, gap 9844.9633%
+Warning: Q constraint 1 doesn't have a name

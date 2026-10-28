@@ -1,0 +1,346 @@
+
+Gurobi 12.0.2 (mac64[arm]) logging started Mon Jul 14 00:25:34 2025
+
+Set parameter LogFile to value "sol_NL1180_2000_2_3.txt.log"
+Gurobi Optimizer version 12.0.2 build v12.0.2rc0 (mac64[arm] - Darwin 24.5.0 24F74)
+
+CPU model: Apple M3
+Thread count: 8 physical cores, 8 logical processors, using up to 8 threads
+
+Non-default parameters:
+TimeLimit  3600
+NoRelHeurTime  1800
+NonConvex  2
+
+Optimize a model with 9269 rows, 7627 columns and 39783 nonzeros
+Model fingerprint: 0x4397affc
+Model has 6144 quadratic objective terms
+Model has 543 quadratic constraints
+Model has 1 general nonlinear constraint (97200 nonlinear terms)
+Variable types: 1087 continuous, 6540 integer (6540 binary)
+Coefficient statistics:
+  Matrix range     [3e-02, 6e+00]
+  QMatrix range    [1e+00, 1e+00]
+  QLMatrix range   [1e+00, 1e+00]
+  Objective range  [0e+00, 0e+00]
+  QObjective range [6e-02, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+02]
+  QRHS range       [1e+00, 1e+00]
+Presolve removed 540 rows and 541 columns
+Presolve time: 0.10s
+Presolved: 22650 rows, 13771 columns, 73767 nonzeros
+Presolved model has 6144 quadratic objective terms
+Presolved model has 6147 bilinear constraint(s)
+
+Solving non-convex MIQCP
+
+Variable types: 7231 continuous, 6540 integer (6540 binary)
+Starting NoRel heuristic
+Found phase-1 solution: relaxation 2.42656
+Found phase-1 solution: relaxation 2.29603
+Found phase-1 solution: relaxation 2.24788
+Found heuristic solution: objective 3.4198054
+Transition to phase 2
+Found heuristic solution: objective 3.1912466
+Found heuristic solution: objective 2.5662596
+Found heuristic solution: objective 2.5444401
+Found heuristic solution: objective 2.3513949
+Found heuristic solution: objective 2.3450200
+Elapsed time for NoRel heuristic: 5s (best bound -900.523)
+Found heuristic solution: objective 2.1934763
+Found heuristic solution: objective 2.1371372
+Found heuristic solution: objective 2.0812010
+Found heuristic solution: objective 2.0301622
+Found heuristic solution: objective 2.0005991
+Found heuristic solution: objective 1.9952966
+Found heuristic solution: objective 1.9161359
+Found heuristic solution: objective 1.9066614
+Found heuristic solution: objective 1.8976264
+Found heuristic solution: objective 1.7381332
+Found heuristic solution: objective 1.7306419
+Found heuristic solution: objective 1.5390838
+Found heuristic solution: objective 1.4712715
+Found heuristic solution: objective 1.4711704
+Found heuristic solution: objective 1.4110327
+Found heuristic solution: objective 1.2675436
+Found heuristic solution: objective 1.0697238
+Found heuristic solution: objective 1.0173452
+Elapsed time for NoRel heuristic: 10s (best bound -900.523)
+Found heuristic solution: objective 0.9614889
+Found heuristic solution: objective 0.7832158
+Found heuristic solution: objective 0.6677841
+Found heuristic solution: objective 0.6228803
+Found heuristic solution: objective 0.6090856
+Found heuristic solution: objective 0.6071487
+Found heuristic solution: objective 0.5802150
+Found heuristic solution: objective 0.5484555
+Found heuristic solution: objective 0.4365586
+Found heuristic solution: objective 0.4360788
+Found heuristic solution: objective 0.4321393
+Found heuristic solution: objective 0.4307906
+Elapsed time for NoRel heuristic: 16s (best bound -900.523)
+Found heuristic solution: objective 0.4097241
+Found heuristic solution: objective 0.3636064
+Found heuristic solution: objective 0.3577321
+Found heuristic solution: objective 0.3567939
+Found heuristic solution: objective 0.3515096
+Found heuristic solution: objective 0.3309671
+Found heuristic solution: objective 0.3219588
+Found heuristic solution: objective 0.3211295
+Elapsed time for NoRel heuristic: 21s (best bound -900.523)
+Found heuristic solution: objective 0.3200908
+Found heuristic solution: objective 0.3190520
+Found heuristic solution: objective 0.3165209
+Found heuristic solution: objective 0.3085469
+Found heuristic solution: objective 0.3064779
+Found heuristic solution: objective 0.3059722
+Found heuristic solution: objective 0.3046373
+Elapsed time for NoRel heuristic: 28s (best bound -900.523)
+Found heuristic solution: objective 0.3029330
+Found heuristic solution: objective 0.3025624
+Found heuristic solution: objective 0.3018629
+Found heuristic solution: objective 0.3012601
+Found heuristic solution: objective 0.3008008
+Elapsed time for NoRel heuristic: 35s (best bound -900.523)
+Found heuristic solution: objective 0.2991045
+Found heuristic solution: objective 0.2986937
+Found heuristic solution: objective 0.2985688
+Found heuristic solution: objective 0.2958565
+Found heuristic solution: objective 0.2948999
+Elapsed time for NoRel heuristic: 41s (best bound -900.523)
+Found heuristic solution: objective 0.2948982
+Found heuristic solution: objective 0.2944883
+Found heuristic solution: objective 0.2943022
+Found heuristic solution: objective 0.2941623
+Found heuristic solution: objective 0.2932447
+Elapsed time for NoRel heuristic: 48s (best bound -900.523)
+Found heuristic solution: objective 0.2931983
+Found heuristic solution: objective 0.2912584
+Elapsed time for NoRel heuristic: 53s (best bound -900.523)
+Found heuristic solution: objective 0.2906302
+Found heuristic solution: objective 0.2901425
+Found heuristic solution: objective 0.2893934
+Found heuristic solution: objective 0.2891542
+Elapsed time for NoRel heuristic: 60s (best bound -900.523)
+Found heuristic solution: objective 0.2891021
+Found heuristic solution: objective 0.2866314
+Elapsed time for NoRel heuristic: 65s (best bound -900.523)
+Found heuristic solution: objective 0.2852423
+Found heuristic solution: objective 0.2851583
+Elapsed time for NoRel heuristic: 71s (best bound -900.523)
+Found heuristic solution: objective 0.2843223
+Found heuristic solution: objective 0.2816693
+Elapsed time for NoRel heuristic: 78s (best bound -900.523)
+Found heuristic solution: objective 0.2815749
+Found heuristic solution: objective 0.2811928
+Elapsed time for NoRel heuristic: 87s (best bound -900.523)
+Found heuristic solution: objective 0.2803836
+Elapsed time for NoRel heuristic: 96s (best bound -900.523)
+Elapsed time for NoRel heuristic: 102s (best bound -900.523)
+Found heuristic solution: objective 0.2803511
+Elapsed time for NoRel heuristic: 108s (best bound -900.523)
+Found heuristic solution: objective 0.2802733
+Found heuristic solution: objective 0.2801927
+Found heuristic solution: objective 0.2801106
+Found heuristic solution: objective 0.2799125
+Elapsed time for NoRel heuristic: 118s (best bound -900.523)
+Found heuristic solution: objective 0.2798233
+Found heuristic solution: objective 0.2798033
+Found heuristic solution: objective 0.2787963
+Elapsed time for NoRel heuristic: 132s (best bound -900.523)
+Found heuristic solution: objective 0.2783253
+Elapsed time for NoRel heuristic: 138s (best bound -900.523)
+Found heuristic solution: objective 0.2777615
+Elapsed time for NoRel heuristic: 144s (best bound -900.523)
+Elapsed time for NoRel heuristic: 150s (best bound -900.523)
+Elapsed time for NoRel heuristic: 156s (best bound -900.523)
+Found heuristic solution: objective 0.2773114
+Elapsed time for NoRel heuristic: 165s (best bound -900.523)
+Elapsed time for NoRel heuristic: 173s (best bound -900.523)
+Elapsed time for NoRel heuristic: 181s (best bound -900.523)
+Elapsed time for NoRel heuristic: 187s (best bound -900.523)
+Found heuristic solution: objective 0.2771240
+Found heuristic solution: objective 0.2768995
+Elapsed time for NoRel heuristic: 220s (best bound -900.523)
+Found heuristic solution: objective 0.2766409
+Elapsed time for NoRel heuristic: 225s (best bound -900.523)
+Elapsed time for NoRel heuristic: 231s (best bound -900.523)
+Elapsed time for NoRel heuristic: 239s (best bound -900.523)
+Elapsed time for NoRel heuristic: 250s (best bound -900.523)
+Elapsed time for NoRel heuristic: 282s (best bound -900.523)
+Elapsed time for NoRel heuristic: 311s (best bound -900.523)
+Found heuristic solution: objective 0.2765207
+Found heuristic solution: objective 0.2763453
+Found heuristic solution: objective 0.2763093
+Elapsed time for NoRel heuristic: 341s (best bound -900.523)
+Found heuristic solution: objective 0.2760619
+Elapsed time for NoRel heuristic: 350s (best bound -900.523)
+Found heuristic solution: objective 0.2758221
+Elapsed time for NoRel heuristic: 361s (best bound -900.523)
+Found heuristic solution: objective 0.2756313
+Found heuristic solution: objective 0.2754277
+Found heuristic solution: objective 0.2750970
+Elapsed time for NoRel heuristic: 370s (best bound -900.523)
+Found heuristic solution: objective 0.2748845
+Elapsed time for NoRel heuristic: 380s (best bound -900.523)
+Found heuristic solution: objective 0.2746267
+Found heuristic solution: objective 0.2743498
+Elapsed time for NoRel heuristic: 392s (best bound -900.523)
+Elapsed time for NoRel heuristic: 403s (best bound -900.523)
+Elapsed time for NoRel heuristic: 417s (best bound -900.523)
+Elapsed time for NoRel heuristic: 426s (best bound -900.523)
+Elapsed time for NoRel heuristic: 469s (best bound -900.523)
+Found heuristic solution: objective 0.2740445
+Elapsed time for NoRel heuristic: 505s (best bound -900.523)
+Found heuristic solution: objective 0.2736808
+Elapsed time for NoRel heuristic: 520s (best bound -900.523)
+Elapsed time for NoRel heuristic: 532s (best bound -900.523)
+Elapsed time for NoRel heuristic: 542s (best bound -900.523)
+Elapsed time for NoRel heuristic: 558s (best bound -900.523)
+Found heuristic solution: objective 0.2734885
+Found heuristic solution: objective 0.2729743
+Elapsed time for NoRel heuristic: 595s (best bound -900.523)
+Found heuristic solution: objective 0.2725534
+Elapsed time for NoRel heuristic: 618s (best bound -900.523)
+Elapsed time for NoRel heuristic: 637s (best bound -900.523)
+Found heuristic solution: objective 0.2724489
+Elapsed time for NoRel heuristic: 648s (best bound -900.523)
+Elapsed time for NoRel heuristic: 668s (best bound -900.523)
+Found heuristic solution: objective 0.2724195
+Elapsed time for NoRel heuristic: 679s (best bound -900.523)
+Elapsed time for NoRel heuristic: 695s (best bound -900.523)
+Elapsed time for NoRel heuristic: 706s (best bound -900.523)
+Found heuristic solution: objective 0.2721386
+Elapsed time for NoRel heuristic: 716s (best bound -900.523)
+Elapsed time for NoRel heuristic: 733s (best bound -900.523)
+Found heuristic solution: objective 0.2720584
+Found heuristic solution: objective 0.2712089
+Elapsed time for NoRel heuristic: 742s (best bound -900.523)
+Elapsed time for NoRel heuristic: 764s (best bound -900.523)
+Elapsed time for NoRel heuristic: 778s (best bound -900.523)
+Elapsed time for NoRel heuristic: 792s (best bound -900.523)
+Found heuristic solution: objective 0.2710752
+Elapsed time for NoRel heuristic: 833s (best bound -900.523)
+Elapsed time for NoRel heuristic: 863s (best bound -900.523)
+Elapsed time for NoRel heuristic: 877s (best bound -900.523)
+Elapsed time for NoRel heuristic: 895s (best bound -900.523)
+Elapsed time for NoRel heuristic: 953s (best bound -900.523)
+Found heuristic solution: objective 0.2707181
+Elapsed time for NoRel heuristic: 993s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1017s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1042s (best bound -900.523)
+Found heuristic solution: objective 0.2704903
+Elapsed time for NoRel heuristic: 1052s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1077s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1088s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1114s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1165s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1247s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1340s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1394s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1461s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1514s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1619s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1685s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1741s (best bound -900.523)
+Elapsed time for NoRel heuristic: 1811s (best bound -900.523)
+NoRel heuristic complete
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+       0    0.0000000e+00   0.000000e+00   0.000000e+00   1811s
+    4246    0.0000000e+00   0.000000e+00   0.000000e+00   1811s
+
+Root relaxation: objective 0.000000e+00, 4246 iterations, 0.52 seconds (1.05 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    0.00000    0 6668    0.27049    0.00000   100%     - 1811s
+     0     0    0.00000    0 6661    0.27049    0.00000   100%     - 1814s
+     0     0    0.00000    0 6662    0.27049    0.00000   100%     - 1814s
+     0     0    0.00000    0 6657    0.27049    0.00000   100%     - 1816s
+     0     0    0.00000    0 6658    0.27049    0.00000   100%     - 1817s
+     0     0    0.00000    0 6659    0.27049    0.00000   100%     - 1819s
+     0     0    0.00000    0 6651    0.27049    0.00000   100%     - 1819s
+     0     0    0.00000    0 6648    0.27049    0.00000   100%     - 1821s
+     0     0    0.00000    0 6647    0.27049    0.00000   100%     - 1822s
+     0     0    0.00000    0 6639    0.27049    0.00000   100%     - 1824s
+     0     2    0.00000    0 6639    0.27049    0.00000   100%     - 1825s
+    15    23    0.00171    4 6541    0.27049    0.00115   100%  1359 1833s
+    22    38    0.00218    5 6508    0.27049    0.00115   100%  2573 1836s
+    54    93    0.00480   10 6377    0.27049    0.00115   100%  2240 1844s
+    92   124    0.00746   15 6214    0.27049    0.00115   100%  1392 1846s
+   123   152    0.00965   20 6085    0.27049    0.00115   100%  1152 1852s
+   188   207    0.01234   27 5952    0.27049    0.00115   100%   790 1859s
+   206   234    0.01351   30 5893    0.27049    0.00115   100%   729 1860s
+   313   340    0.01977   43 5596    0.27049    0.00115   100%   523 1866s
+   410   454    0.02628   57 5304    0.27049    0.00115   100%   453 1870s
+   673   770    0.05381  103 4372    0.27049    0.00115   100%   347 1875s
+  1158  1297    0.10943  168 3314    0.27049    0.00115   100%   248 1880s
+  1800  1980    0.15962  216 2552    0.27049    0.00115   100%   201 1885s
+  2134  2310    0.19455  253 1931    0.27049    0.00167  99.4%   187 1891s
+  2318  2461    0.22585  273 1667    0.27049    0.00167  99.4%   182 1897s
+  2491  2558    0.00299    6 6512    0.27049    0.00167  99.4%   184 1904s
+  2588  2703    0.00391    8 6462    0.27049    0.00167  99.4%   183 1911s
+  2739  2861    0.00659   15 6309    0.27049    0.00167  99.4%   182 1918s
+  2903  3008    0.00857   20 6185    0.27049    0.00167  99.4%   181 1926s
+  3057  3009    0.03826   70 1032    0.27049    0.00167  99.4%   187 1989s
+  3059  3010    0.10194  157    0    0.27049    0.00167  99.4%   187 1990s
+H 3063  2862                       0.2704903    0.00167  99.4%   187 1997s
+H 3063  2719                       0.2704901    0.00167  99.4%   187 1997s
+  3066  2721    0.12892  178    0    0.27049    0.00167  99.4%   187 2001s
+H 3066  2586                       0.2704899    0.00167  99.4%   195 2004s
+  3067  2588    0.00167   14 1693    0.27049    0.00167  99.4%   196 2005s
+  3081  2603    0.00167   17 2231    0.27049    0.00167  99.4%   199 2010s
+  3089  2666    0.00167   18 2232    0.27049    0.00167  99.4%   201 2020s
+H 3116  2528                       0.2704899    0.00167  99.4%   208 2020s
+H 3122  2403                       0.2704896    0.00167  99.4%   209 2020s
+  3155  2488    0.00167   22 1949    0.27049    0.00167  99.4%   216 2031s
+H 3243  2342                       0.2704879    0.00167  99.4%   251 2031s
+  3252  2507    0.00167   33 1189    0.27049    0.00167  99.4%   257 2055s
+  3420  2610    0.00167   48 1195    0.27049    0.00167  99.4%   314 2103s
+  3607  2653    0.00167   56 3612    0.27049    0.00167  99.4%   500 2165s
+H 3769  2488                       0.2704409    0.00167  99.4%   793 2165s
+  3778  2642 infeasible   63         0.27044    0.00167  99.4%   829 2237s
+H 3821  2522                       0.2704408    0.00167  99.4%  1005 2237s
+H 3845  2414                       0.2704407    0.00167  99.4%  1060 2237s
+H 3893  2303                       0.2704407    0.00167  99.4%  1102 2237s
+  3979  2477     cutoff   69         0.27044    0.00167  99.4%  1243 2332s
+H 3999  2379                       0.2704404    0.00167  99.4%  1257 2332s
+H 4178  2233                       0.2704401    0.00167  99.4%  1496 2332s
+  4230  2536    0.00167   54 1647    0.27044    0.00167  99.4%  1501 2442s
+H 4330  2422                       0.2704401    0.00167  99.4%  1579 2442s
+  4643  2703    0.00167   97  944    0.27044    0.00167  99.4%  1898 2553s
+H 4688  2610                       0.2704400    0.00167  99.4%  2013 2553s
+H 4952  2449                       0.2704371    0.00167  99.4%  2112 2553s
+  5053  2703    0.00167  114  314    0.27044    0.00167  99.4%  2146 2666s
+H 5376  2730                       0.2704370    0.00167  99.4%  2405 2773s
+  5688  2851    0.08937   54 4102    0.27044    0.00167  99.4%  2677 2879s
+  5992  3238    0.00167  105 1074    0.27044    0.00167  99.4%  2958 3001s
+  6602  3272    0.00167   72  711    0.27044    0.00167  99.4%  3028 3108s
+H 6667  3185                       0.2699508    0.00167  99.4%  3030 3108s
+H 6740  3126                       0.2696323    0.00167  99.4%  3095 3108s
+  6902  3332    0.19789  116 3735    0.26963    0.00167  99.4%  3236 3219s
+H 6988  3332                       0.2696267    0.00167  99.4%  3283 3219s
+  7142  3681     cutoff  122         0.26963    0.00167  99.4%  3431 3339s
+H 7245  3681                       0.2696263    0.00167  99.4%  3449 3339s
+  7514  4204    0.00167  102 2808    0.26963    0.00167  99.4%  3550 3461s
+  8126  4743    0.00167   54  278    0.26963    0.00167  99.4%  3646 3580s
+H 8643  4743                       0.2693707    0.00167  99.4%  3596 3580s
+  8796  4785    0.00167   84 3388    0.26937    0.00167  99.4%  3620 3600s
+
+Cutting planes:
+  RLT: 17
+  PSD: 869
+
+Explored 8861 nodes (32319476 simplex iterations) in 3600.03 seconds (7527.55 work units)
+Thread count was 8 (of 8 available processors)
+
+Solution count 10: 0.269371 0.269626 0.269627 ... 0.270441
+
+Time limit reached
+Best objective 2.693711907962e-01, best bound 1.671968136328e-03, gap 99.3793%
+Warning: Q constraint 1 doesn't have a name
