@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from IPython.display import display, Markdown, HTML
 from gurobipy import * #nlfunc,GRB
@@ -16,6 +17,33 @@ from igraph  import Graph
 from scipy.sparse.linalg import LinearOperator, eigsh
 from operator import itemgetter
 import math
+
+Instancias = [
+"12_20_8_3.txt",
+"45_500_2_3.txt", 
+"45_500_2_5.txt",
+"45_500_5_3.txt",
+"45_500_5_5.txt",
+"45_500_10_3.txt",
+"45_500_10_5.txt",
+"90_1000_2_3.txt",
+"90_1000_2_5.txt",
+"90_1000_5_3.txt",
+"90_1000_5_5.txt",
+"90_1000_10_3.txt",
+"90_1000_10_5.txt",
+"150_1500_2_3.txt",
+"150_1500_2_5.txt",
+"150_1500_5_3.txt",
+"150_1500_5_5.txt",
+"150_1500_10_3.txt",
+"150_1500_10_5.txt",
+"180_2000_2_3.txt",
+"180_2000_2_5.txt",
+"180_2000_5_3.txt",
+"180_2000_5_5.txt",
+"180_2000_10_3.txt",
+"180_2000_10_5.txt"]
 
 def leer_instancia(nombre_archivo, delimitador=" "):
     """
@@ -104,8 +132,7 @@ def matriz_NIPS(A,W_he,k):
     return eₖ[:,1:], L, D_v, Prod
 
 def tabla_partición(partition,metodo):
-    
-    total_nodes = sum(len(component) for component in partition)
+
     df_partition = pd.DataFrame({
         'Componente': [f'C{i+1}' for i in range(len(partition))],
         'Número de nodos': [len(component) for component in partition],
@@ -378,7 +405,6 @@ def pricing_heu_cov(Lb,Ub,pi,rho,V,E,Dv_1,hiperaristas,k,alpha,Prod,flag):
     Output:
 
     '''
-    nv = len(V)
     cr = [Calculo_Omega(Prod,nodos,Dv_1)-sum([pi[i] for i in nodos]) for e,nodos in hiperaristas.items()]
     #cr = [(W_he[e]-sum(pi[i] for i in nodos)-rho)/sum(W) for e,nodos in hiperaristas.items()]
     ek = sorted(range(len(cr)), key=lambda i: cr[i])  #nuevo orden de indices
