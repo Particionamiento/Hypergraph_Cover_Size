@@ -300,7 +300,24 @@ def Modelo_NL2(Prod,Dv,A,k,Ub,Lb,M,Cota_I,flag_mod):
                     X.append(i)
             Nodos_S.append(X)
         return Nodos_S,time_r,nods,g, modelo.ObjVal
+
+def algoritmo2(S, k, alfa):
+    """
+    Divide el conjunto S en n partes iguales (o casi iguales).
+    Devuelve una lista de subconjuntos.
+    """
+    S = list(S)  # convertimos a lista para indexar
     
+    partes = []
+    
+    for i in range(k):
+        if i < k-1:
+            partes.append(set(S[(i)*alfa:(i+1)*alfa]))
+        else:
+            partes.append(set(S[(i)*alfa:]))
+    
+    return partes
+
 def Master_model(F,V,k,Peso):
     '''
     Modelo Master para determinar las componentes que pertenecen a la solución tal que 
@@ -799,7 +816,7 @@ def generar_particion_CG_denso(
     iteraciones=75,
 ):
     """
-    Genera una partición mediante generación de columnas (Column Generation).
+    Genera varias k-particiones densas con restricciones de tamaño mediante generación de columnas (Column Generation).
 
     Parámetros
     ----------
@@ -835,16 +852,16 @@ def generar_particion_CG_denso(
     #CG
     start_h = time.time()
     n = len(V)
-    Peso1 = [Calculo_Omega(Prod,nodos,Dv_1) for i,nodos in enumerate(F1)]
+    Peso1 = [Calculo_Omega(Prod,nodos,Dv_1) for nodos in F1]
     # creación del problema maestro
     mo,x = Master_model(F1,V,k,Peso1)
     # k-means
     alpha = alps
     Max_iter    = iteraciones  # Número de iteraciones para CG
-    RelObj      = []   # Evolución de la funcion objetivo relajada
-    Precios_S   = []   # Evolucion del precios sombra
-    Factibles   = 0    # Soluciónes infactibles
-    hiper_corte = []   # Hiperaristas en el corte
+    RelObj      = []           # Evolución de la funcion objetivo relajada
+    Precios_S   = []           # Evolucion del precios sombra
+    Factibles   = 0            # Soluciónes infactibles
+    hiper_corte = []           # Hiperaristas en el corte
     for it in range(Max_iter):
         end_h = time.time()
         iteration_time = end_h - start_h
