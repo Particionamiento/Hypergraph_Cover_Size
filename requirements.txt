@@ -1,0 +1,11 @@
+gurobipy
+hypernetx
+igraph
+ipython
+jupyter
+k-means-constrained
+matplotlib
+networkx
+numpy
+pandas
+scipy
