@@ -16,7 +16,6 @@ import time
 from igraph  import Graph
 from scipy.sparse.linalg import LinearOperator, eigsh
 from operator import itemgetter
-import math
 
 Instancias = [
 "12_20_8_3.txt",

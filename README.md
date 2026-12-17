@@ -1,3 +1,5 @@
+[![Hippocratic License HL3-BDS-CL-FFD-LAW-MEDIA-MIL-SV](https://img.shields.io/static/v1?label=Hippocratic%20License&message=HL3-BDS-CL-FFD-LAW-MEDIA-MIL-SV&labelColor=5e2751&color=bc8c3d)](https://firstdonoharm.dev/version/3/0/bds-cl-ffd-law-media-mil-sv.html)
+
 # Covered and Size-Constrained Hypergraph Partitioning
 
 This repository contains the implementation and computational experiments associated with the paper **"Optimising Hypergraph Partitioning"**, by Karen Acosta, Andrés Miniguano-Trujillo, Diego Recalde, and Ramiro Torres.
@@ -65,7 +67,7 @@ pip install -r requirements.txt
 
 The repository includes two Jupyter notebooks, one for each variant of the hypergraph partitioning problem.
 
-Both notebooks provide the computational workflow required to obtain a \(k\)-partition and execute the different methods proposed in the paper.
+Both notebooks provide the computational workflow required to obtain a $k$-partition and execute the different methods proposed in the paper.
 
 ### Size-Constrained Partitioning
 
@@ -93,26 +95,3 @@ The input instances required to construct the weighted hypergraphs are available
 The repository includes the solutions obtained for the computational instances in the file `Resultados_finales.xlsx`.
 
 The experiments evaluate the proposed formulations and heuristic approaches on simulated instances. Further details and the analysis of the computational results are provided in the paper.
-
-## Citation
-
-If you use this repository in your research, please cite the associated paper.
-
-The BibTeX entry will be updated once the publication information is available.
-
-```bibtex
-@article{acosta_hypergraph_partitioning,
-  title   = {Optimising Hypergraph Partitioning},
-  author  = {Acosta, Karen and Miniguano-Trujillo, Andrés
-             and Recalde, Diego and Torres, Ramiro},
-  note    = {Submitted to a journal}
-}
-```
-
-## License
-
-The license for this repository has not yet been specified.
-
-## Contact
-
-For questions regarding the implementation or the computational experiments, please contact the authors.
